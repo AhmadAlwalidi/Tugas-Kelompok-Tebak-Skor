@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tebak Skor 26 — Prediksi Babak 16 Besar & Juara Dunia FIFA 2026</title>
+<meta name="description" content="Tebak skor Babak 16 Besar dan Juara Dunia Piala Dunia FIFA 2026. Isi bracket, tebak skor, dan pantau peringkatmu — mudah dalam 3 langkah.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============================================================
+     LAYER 0 — ONBOARDING GATE (muncul sekali, sampai nama diisi)
+     ============================================================ -->
+<div class="gate" id="gate">
+  <div class="gate-card">
+    <div class="gate-kicker">FIFA WORLD CUP 2026 · BABAK 16 BESAR</div>
+    <h1 class="gate-title">Siapa nama kamu,<br><span>Pelatih?</span></h1>
+    <p class="gate-sub">Satu nama untuk semua tebakanmu: skor pertandingan, bagan bracket, dan juara dunia. Tidak perlu mengetik nama berulang-ulang.</p>
+    <form id="gateForm">
+      <input type="text" id="gateNameInput" placeholder="Tulis nama panggilanmu, misal: Dimas" maxlength="24" autocomplete="off" required>
+      <button type="submit">Mulai Tebak Sekarang →</button>
+    </form>
+    <div class="gate-foot">Nama ini hanya tersimpan di perangkatmu sendiri, dan dipakai supaya kamu tidak perlu isi ulang setiap form.</div>
+  </div>
+</div>
+
+<!-- ============================================================
+     LAYER 1 — TOPBAR (selalu terlihat)
+     ============================================================ -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-mark">26</span>
+      <div class="brand-text">
+        <strong>Tebak Skor 26</strong>
+        <small>Babak 16 Besar &amp; Juara Dunia</small>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <button class="whoami" id="whoamiBtn" title="Ganti nama">
+        <span class="whoami-dot" aria-hidden="true"></span>
+        <span id="whoamiName">Tamu</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ============================================================
+     LAYER 2 — MISSION TRACKER (signature element, sticky)
+     ============================================================ -->
+<nav class="mission" id="missionTracker" aria-label="Langkah pengisian prediksi">
+  <div class="mission-inner">
+    <button class="mission-step" data-goto="jadwal" data-step="1">
+      <span class="ms-badge">1</span>
+      <span class="ms-label">Lihat Jadwal</span>
+      <span class="ms-check" aria-hidden="true">✓</span>
+    </button>
+    <span class="mission-line"></span>
+    <button class="mission-step" data-goto="bracket" data-step="2">
+      <span class="ms-badge">2</span>
+      <span class="ms-label">Isi Bracket</span>
+      <span class="ms-check" aria-hidden="true">✓</span>
+    </button>
+    <span class="mission-line"></span>
+    <button class="mission-step" data-goto="skor" data-step="3">
+      <span class="ms-badge">3</span>
+      <span class="ms-label">Tebak Skor</span>
+      <span class="ms-check" aria-hidden="true">✓</span>
+    </button>
+    <span class="mission-line"></span>
+    <button class="mission-step" data-goto="juara" data-step="4">
+      <span class="ms-badge">4</span>
+      <span class="ms-label">Tebak Juara</span>
+      <span class="ms-check" aria-hidden="true">✓</span>
+    </button>
+    <span class="mission-line"></span>
+    <button class="mission-step" data-goto="peringkat" data-step="5">
+      <span class="ms-badge">5</span>
+      <span class="ms-label">Peringkat</span>
+    </button>
+  </div>
+  <div class="mission-progress-track"><div class="mission-progress-fill" id="missionProgressFill"></div></div>
+</nav>
+
+<main id="mainContent">
+
+  <!-- ============================================================
+       SECTION: HERO RINGKAS + COUNTDOWN
+       ============================================================ -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <div class="hero-eyebrow">⚽ Data resmi FIFA · Diperbarui sesuai jadwal tersanding</div>
+        <h2>Babak 16 Besar dimulai<br><span class="hl">4 Juli 2026</span></h2>
+        <p>8 pertandingan, 4 hari, 8 kota. Tebak skornya, isi bagan sampai juara, lalu lihat namamu di papan peringkat.</p>
+      </div>
+      <div class="hero-countdown" id="heroCountdown">
+        <div class="countdown-label">Kick-off pertama dalam</div>
+        <div class="countdown-grid">
+          <div class="cd-box"><span id="cdDays">00</span><small>Hari</small></div>
+          <div class="cd-box"><span id="cdHours">00</span><small>Jam</small></div>
+          <div class="cd-box"><span id="cdMins">00</span><small>Menit</small></div>
+          <div class="cd-box"><span id="cdSecs">00</span><small>Detik</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 1: DASHBOARD / JADWAL
+       ============================================================ -->
+  <section class="screen" id="screen-jadwal">
+    <div class="screen-head">
+      <div class="screen-head-text">
+        <span class="screen-eyebrow">Langkah 1 dari 4</span>
+        <h3>Jadwal Resmi Babak 16 Besar</h3>
+        <p>Tanggal, jam, dan venue di bawah ini sesuai jadwal resmi FIFA. Nama tim akan otomatis terisi begitu Babak 32 Besar selesai (3 Juli 2026) — kamu tidak perlu mengisi manual.</p>
+      </div>
+      <div class="legend-pill">
+        <span class="legend-dot real"></span> Data resmi FIFA
+      </div>
+    </div>
+
+    <div class="filter-bar" id="filterBar">
+      <button class="filter-chip active" data-filter="all">Semua (8)</button>
+      <button class="filter-chip" data-filter="upcoming">Belum Ditebak</button>
+      <button class="filter-chip" data-filter="done">Sudah Ditebak</button>
+    </div>
+
+    <div class="match-list" id="matchList"></div>
+
+    <button class="next-step-btn" data-goto="bracket">
+      Lanjut isi Bracket <span>→</span>
+    </button>
+  </section>
+
+  <!-- ============================================================
+       SECTION 2: BRACKET
+       ============================================================ -->
+  <section class="screen" id="screen-bracket">
+    <div class="screen-head">
+      <div class="screen-head-text">
+        <span class="screen-eyebrow">Langkah 2 dari 4</span>
+        <h3>Isi Bagan Bracket Sampai Juara</h3>
+        <p>Tap salah satu tim di setiap kotak untuk memprediksi siapa yang lolos. Pilihanmu otomatis mengalir ke babak berikutnya — Perempat Final, Semifinal, sampai Final.</p>
+      </div>
+      <div class="bracket-champion-chip" id="bracketChampionChip">
+        <span class="bcc-label">Juara prediksimu</span>
+        <span class="bcc-value" id="bracketChampionValue">Belum lengkap</span>
+      </div>
+    </div>
+
+    <div class="bracket-hint" id="bracketHint">
+      💡 Tim 16 Besar akan terisi otomatis begitu Babak 32 Besar selesai (3 Juli 2026). Untuk sekarang, kamu tetap bisa mencoba fitur ini — tap "Isi Contoh Tim" di bawah untuk simulasi.
+      <button class="hint-action" id="fillSampleTeamsBtn">Isi Contoh Tim untuk Coba-coba</button>
+    </div>
+
+    <div class="bracket-scroll-wrap">
+      <div class="bracket-cols" id="bracketCols"></div>
+    </div>
+
+    <div class="bracket-actions">
+      <button class="btn-primary" id="saveBracketBtn">Simpan Bagan Ini</button>
+      <button class="btn-ghost" id="resetBracketBtn">Reset Bagan</button>
+    </div>
+
+    <button class="next-step-btn" data-goto="skor">
+      Lanjut Tebak Skor <span>→</span>
+    </button>
+  </section>
+
+  <!-- ============================================================
+       SECTION 3: TEBAK SKOR
+       ============================================================ -->
+  <section class="screen" id="screen-skor">
+    <div class="screen-head">
+      <div class="screen-head-text">
+        <span class="screen-eyebrow">Langkah 3 dari 4</span>
+        <h3>Tebak Skor Pertandingan</h3>
+        <p>Pilih pertandingan, geser angka skornya, lalu simpan. Kamu sudah login sebagai <strong id="skorWhoami">Tamu</strong> — tidak perlu isi nama lagi.</p>
+      </div>
+    </div>
+
+    <div class="predict-grid">
+      <div class="predict-form-card">
+        <label class="field-label" for="matchSelect">1. Pilih pertandingan</label>
+        <div class="select-wrap">
+          <select id="matchSelect"></select>
+        </div>
+
+        <div class="versus-display" id="versusDisplay">
+          <div class="vd-team" id="vdTeamA">
+            <span class="vd-flag">🏳️</span>
+            <span class="vd-name">—</span>
+          </div>
+          <div class="vd-mid">
+            <input type="number" id="scoreA" class="vd-score-input" min="0" max="20" value="0" inputmode="numeric" aria-label="Skor tim A">
+            <span class="vd-colon">:</span>
+            <input type="number" id="scoreB" class="vd-score-input" min="0" max="20" value="0" inputmode="numeric" aria-label="Skor tim B">
+          </div>
+          <div class="vd-team" id="vdTeamB">
+            <span class="vd-flag">🏳️</span>
+            <span class="vd-name">—</span>
+          </div>
+        </div>
+
+        <div class="stepper-row" id="stepperRow">
+          <!-- stepper +/- akan di-render lewat JS di sebelah tiap skor jika diperlukan -->
+        </div>
+
+        <button class="btn-submit-predict" id="submitPredictBtn">Simpan Tebakan Ini</button>
+        <div class="inline-msg" id="predictMsg"></div>
+      </div>
+
+      <div class="predict-feed-card">
+        <div class="feed-head">
+          <h4>Papan Tebakan Masuk</h4>
+          <span class="feed-count" id="feedCount">0 tebakan</span>
+        </div>
+        <div class="predict-feed" id="predictFeed"></div>
+      </div>
+    </div>
+
+    <button class="next-step-btn" data-goto="juara">
+      Lanjut Tebak Juara Dunia <span>→</span>
+    </button>
+  </section>
+
+  <!-- ============================================================
+       SECTION 4: TEBAK JUARA
+       ============================================================ -->
+  <section class="screen" id="screen-juara">
+    <div class="screen-head">
+      <div class="screen-head-text">
+        <span class="screen-eyebrow">Langkah 4 dari 4</span>
+        <h3>Tebak Juara Dunia 2026</h3>
+        <p>Ketik nama negara jagoanmu. Daftar 48 negara peserta akan muncul otomatis saat kamu mengetik.</p>
+      </div>
+    </div>
+
+    <div class="champion-pick-card">
+      <label class="field-label" for="championCountryInput">Negara juara pilihan <strong id="juaraWhoami">Tamu</strong></label>
+      <div class="country-search-wrap">
+        <input type="text" id="championCountryInput" placeholder="Ketik nama negara… misal: Argentina" autocomplete="off">
+        <div class="country-suggestions" id="countrySuggestions"></div>
+      </div>
+      <button class="btn-submit-predict" id="submitChampionBtn">Simpan Pilihan Juara</button>
+      <div class="inline-msg" id="championMsg"></div>
+    </div>
+
+    <div class="champion-rekap">
+      <div class="feed-head">
+        <h4>Rekap Pilihan Semua Orang</h4>
+        <span class="feed-count" id="championVoteCount">0 suara</span>
+      </div>
+      <div class="champion-bars" id="championBars"></div>
+    </div>
+
+    <button class="next-step-btn" data-goto="peringkat">
+      Lihat Papan Peringkat <span>→</span>
+    </button>
+  </section>
+
+  <!-- ============================================================
+       SECTION 5: LEADERBOARD
+       ============================================================ -->
+  <section class="screen" id="screen-peringkat">
+    <div class="screen-head">
+      <div class="screen-head-text">
+        <span class="screen-eyebrow">Papan Peringkat</span>
+        <h3>Siapa Peramal Terbaik?</h3>
+        <p>Poin terhitung otomatis begitu hasil resmi pertandingan dimasukkan di bawah.</p>
+      </div>
+    </div>
+
+    <div class="points-legend">
+      <div class="pl-chip"><strong>+50</strong> Skor tepat persis</div>
+      <div class="pl-chip"><strong>+20</strong> Menang &amp; selisih gol tepat</div>
+      <div class="pl-chip"><strong>+10</strong> Menang saja yang tepat</div>
+      <div class="pl-chip gold"><strong>+100</strong> Juara Dunia tepat</div>
+    </div>
+
+    <details class="admin-panel">
+      <summary>⚙️ Panel Admin — Masukkan Hasil Resmi Pertandingan &amp; Juara</summary>
+      <div class="admin-body">
+        <div class="admin-row">
+          <label class="field-label" for="resultMatchSelect">Pertandingan</label>
+          <div class="select-wrap"><select id="resultMatchSelect"></select></div>
+          <div class="versus-display compact" id="resultVersusDisplay">
+            <div class="vd-team" id="rvTeamA"><span class="vd-flag">🏳️</span><span class="vd-name">—</span></div>
+            <div class="vd-mid">
+              <input type="number" id="resultScoreA" class="vd-score-input" min="0" max="20" value="0">
+              <span class="vd-colon">:</span>
+              <input type="number" id="resultScoreB" class="vd-score-input" min="0" max="20" value="0">
+            </div>
+            <div class="vd-team" id="rvTeamB"><span class="vd-flag">🏳️</span><span class="vd-name">—</span></div>
+          </div>
+          <button class="btn-primary small" id="saveResultBtn">Simpan Hasil &amp; Hitung Ulang Poin</button>
+          <div class="inline-msg" id="resultMsg"></div>
+        </div>
+        <div class="admin-row">
+          <label class="field-label" for="officialChampionInput">Juara Dunia Resmi</label>
+          <div class="country-search-wrap">
+            <input type="text" id="officialChampionInput" placeholder="Isi setelah final 19 Juli 2026" autocomplete="off">
+            <div class="country-suggestions" id="officialCountrySuggestions"></div>
+          </div>
+          <button class="btn-primary small" id="saveOfficialChampionBtn">Simpan Juara &amp; Hitung Ulang Poin</button>
+          <div class="inline-msg" id="officialChampionMsg"></div>
+        </div>
+      </div>
+    </details>
+
+    <div class="leaderboard-wrap">
+      <table class="leaderboard-table">
+        <thead><tr><th>#</th><th>Nama</th><th>Tebakan Benar</th><th>Poin</th></tr></thead>
+        <tbody id="leaderboardBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div>Dibuat untuk Tantangan Vibe Coding AI &middot; Tebak Skor Piala Dunia FIFA 2026</div>
+  <div class="footer-sub">Data tersimpan lokal di browser ini. Jadwal &amp; venue mengikuti data resmi FIFA per Juni 2026.</div>
+  <button class="footer-reset" id="resetAllBtn" type="button">Reset semua data di perangkat ini</button>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- CONFIRM MODAL -->
+<div class="modal-overlay" id="confirmModal">
+  <div class="modal-box">
+    <h4 id="confirmModalTitle">Konfirmasi</h4>
+    <p id="confirmModalBody">Apakah kamu yakin?</p>
+    <div class="modal-actions">
+      <button class="btn-ghost" id="confirmModalCancel">Batal</button>
+      <button class="btn-primary" id="confirmModalOk">Ya, Lanjutkan</button>
+    </div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
